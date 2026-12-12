@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import subprocess
+import shlex
 import json
 import logging
 from flask import Flask, render_template_string, request, redirect, url_for, abort, send_file, session, flash, jsonify
@@ -3055,7 +3056,7 @@ def get_devices():
 
             if mountpoint:
                 # Use df to get storage info
-                success_df, df_output = run_cmd(f"df -h {mountpoint} | tail -1")
+                success_df, df_output = run_cmd(f"df -h {shlex.quote(mountpoint)} | tail -1")
                 if success_df:
                     parts = df_output.split()
                     if len(parts) >= 5:

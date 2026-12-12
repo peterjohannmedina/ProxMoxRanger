@@ -2481,7 +2481,7 @@ HTML_TEMPLATE = """
             }
 
             // Group services by hostname for better organization
-            const servicesByHost = {};
+            const servicesByHost = Object.create(null);
             webServicesCache.forEach(service => {
                 const hostKey = service.hostname || service.host;
                 if (!servicesByHost[hostKey]) {

@@ -3047,6 +3047,10 @@ def get_devices():
             fstype = dev.get('fstype')
             dev_type = dev.get('type', 'disk')
             has_children = 'children' in dev and len(dev['children']) > 0
+            # lsblk reports active swap as [SWAP], not a filesystem mount.
+            if fstype == 'swap' or mountpoint == '[SWAP]':
+                return
+            has_filesystem = fstype and fstype not in ('LVM2_member', 'zfs_member')
 
             # Get storage usage for mounted devices
             used = '-'
@@ -3075,13 +3079,13 @@ def get_devices():
 
             if dev_type == 'part':
                 # Show partitions if they have a filesystem OR are mounted
-                if fstype and fstype not in ('LVM2_member', 'zfs_member'):
+                if has_filesystem:
                     should_show = True
                 elif mountpoint:
                     should_show = True
             elif dev_type == 'disk':
                 # Show disks only if they have NO partitions AND have a filesystem
-                if not has_children and fstype:
+                if not has_children and has_filesystem:
                     should_show = True
 
             if should_show:

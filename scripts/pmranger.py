@@ -3112,7 +3112,7 @@ def get_devices():
     return []
 
 def get_mounts():
-    success, output = run_cmd("mount | grep -E '/dev/sd|/dev/nvme|/dev/vd'")
+    success, output = run_cmd("mount | grep -E '^/dev/(sd|nvme|vd)'")
     mounts = []
     if success:
         for line in output.split('\n'):
@@ -3127,7 +3127,7 @@ def get_mounts():
     return mounts
 
 def get_all_mounts():
-    success, output = run_cmd("mount | grep -v -E '/dev/sd|/dev/nvme|/dev/vd'")
+    success, output = run_cmd("mount | grep -v -E '^/dev/(sd|nvme|vd)'")
     all_mounts = []
     if success:
         for line in output.split('\n'):
